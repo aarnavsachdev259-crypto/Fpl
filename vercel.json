@@ -5,6 +5,9 @@
     },
     "api/fpl.js": {
       "maxDuration": 25
+    },
+    "api/fpl-edge.js": {
+      "maxDuration": 25
     }
   },
   "rewrites": [
