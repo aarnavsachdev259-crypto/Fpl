@@ -1,0 +1,16 @@
+{
+  "functions": {
+    "api/autopilot.js": {
+      "maxDuration": 25
+    },
+    "api/fpl.js": {
+      "maxDuration": 25
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/fpl/:path*",
+      "destination": "/api/fpl?path=:path*"
+    }
+  ]
+}

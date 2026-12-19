@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOVEREIGN FPL · Imperial Mini-League Command (A10 · #295533)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP ROYAL COMMAND BAR ==================== -->
+    <header class="royal-header">
+      <div class="brand-block">
+        <div class="royal-crest" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18h18l-2-11-5 4-2-6-2 6-5-4-2 11z"/>
+            <path d="M5 21h14"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">SOVEREIGN</h1>
+            <span class="brand-edition">FPL Atelier</span>
+          </div>
+          <div class="brand-sub">
+            <span class="id-pill" id="hdrTeamPill">A10 · #295533 · 833 pts</span>
+            <span class="dot-sep"></span>
+            <span id="hdrDeadlineLabel">GW17 Lock: <strong style="color:var(--gold-bright)">Sat 26 Dec · 16:30 IST</strong></span>
+            <span id="deadlineCountdown" class="mono" style="color:var(--emerald-text)"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-metrics">
+        <div class="metric-chip">
+          <label id="hdrLastGWLabel">GW16 Live</label>
+          <div class="val emerald" id="hdrLastGWPts">60 pts</div>
+        </div>
+        <div class="metric-chip">
+          <label>Squad Value</label>
+          <div class="val gold" id="hdrSquadVal">£103.1m</div>
+        </div>
+        <div class="metric-chip">
+          <label>Bank (£m)</label>
+          <input id="inputBank" class="inline-input" type="number" step="0.1" min="0" max="20" value="0.3" />
+        </div>
+        <div class="metric-chip">
+          <label>Free Transfers</label>
+          <input id="inputFT" class="inline-input" type="number" step="1" min="0" max="5" value="1" />
+        </div>
+        <div class="metric-chip">
+          <label>Sachdev PL (#1 / #3)</label>
+          <div class="val danger" id="hdrGap">-88 / -41</div>
+        </div>
+        <button class="btn-sync" id="btnSyncLive" title="Sync official FPL API prices, injuries & manager ID #295533">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+          Sync #295533
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== EXECUTIVE ACTION RIBBON ==================== -->
+    <section class="action-ribbon">
+      <button class="royal-action-btn primary-gold" id="btnRunRMT">
+        <div class="act-top">
+          <span class="act-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <span class="act-badge" id="badgeRMT">A · 83</span>
+        </div>
+        <div>
+          <div class="act-title">Rate My Team</div>
+          <div class="act-sub">6-pillar audit &amp; league flags</div>
+        </div>
+      </button>
+
+      <button class="royal-action-btn" id="btnRunTransfers">
+        <div class="act-top">
+          <span class="act-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          </span>
+          <span class="act-badge" id="badgeTransfers">+80 xP</span>
+        </div>
+        <div>
+          <div class="act-title">Suggest Transfers</div>
+          <div class="act-sub">Trust-Shield 8-GW plan</div>
+        </div>
+      </button>
+
+      <button class="royal-action-btn" id="btnRunCaptain">
+        <div class="act-top">
+          <span class="act-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <span class="act-badge" id="badgeCaptain">Haaland</span>
+        </div>
+        <div>
+          <div class="act-title">Suggest Captaincy</div>
+          <div class="act-sub">1 decisive pick · max 2-wk streak</div>
+        </div>
+      </button>
+
+      <button class="royal-action-btn" id="btnOpenChips">
+        <div class="act-top">
+          <span class="act-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12 12 2"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span class="act-badge">4 Fresh</span>
+        </div>
+        <div>
+          <div class="act-title">Chip War Room</div>
+          <div class="act-sub">GW20+ Reset · WC / FH / TC / BB</div>
+        </div>
+      </button>
+    </section>
+
+    <!-- ==================== NAVIGATION TABS ==================== -->
+    <nav class="nav-tabs" id="mainNav">
+      <button class="nav-tab active" data-tab="overview">Pitch &amp; Mini-Leagues</button>
+      <button class="nav-tab" data-tab="transfers">8-GW Transfer Lab</button>
+      <button class="nav-tab" data-tab="captaincy">Captaincy Studio</button>
+      <button class="nav-tab" data-tab="fixtures" id="navTabFixtures">8-GW Matrix</button>
+      <button class="nav-tab" data-tab="chips">Chip Planner (GW20+)</button>
+      <button class="nav-tab" data-tab="prices">Price Watch</button>
+      <button class="nav-tab" data-tab="ensemble">5-Model Ensemble</button>
+    </nav>
+
+    <!-- ==================== TAB 1: PITCH & OVERVIEW ==================== -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="pitchTitleGW">GW16</span> Starting XI
+              </div>
+              <div class="card-subtitle" id="pitchSummary">Click any player for 5-model xPts, fitness report, 8-GW schedule, or captaincy</div>
+            </div>
+            <div class="pill-group" id="strategyToggle">
+              <button class="pill-btn active" data-mode="chase">Sweep All 3 (-73)</button>
+              <button class="pill-btn" data-mode="balanced">Balanced OR</button>
+              <button class="pill-btn" data-mode="shield">Shield Lead</button>
+            </div>
+          </div>
+
+          <div id="liveBannerSlot" style="margin-bottom:12px;"></div>
+          <div class="pitch-container" id="pitchContainer"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:15px;">
+            <div style="font-size:12.5px; color:var(--ink-2)">
+              <span id="pitchProjGW">GW16</span> Projected XI (incl. Captain): <strong class="mono" style="color:var(--gold-bright); font-size:15px" id="pitchProjTotal">—</strong>
+              &nbsp;&middot;&nbsp; Bench xPts: <strong class="mono" style="color:var(--emerald-text)" id="pitchBenchTotal">—</strong>
+            </div>
+            <button class="btn-ghost" id="btnResetSquad">Reset Local Edits</button>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                  Mini-League Command
+                </div>
+                <div class="card-subtitle">Weighted in exact priority order across all 3 leagues + OR</div>
+              </div>
+            </div>
+            <div id="miniLeaguesContainer"></div>
+          </div>
+
+          <div class="card" id="rmtPanel">
+            <div class="card-header">
+              <div>
+                <div class="card-title">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  Rate My Team Diagnostic
+                </div>
+                <div class="card-subtitle">Live 6-pillar audit recalculated on every change</div>
+              </div>
+            </div>
+            <div id="rmtContent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 8-GW TRANSFER LAB ==================== -->
+    <section class="tab-panel" id="tab-transfers">
+      <div class="card" style="margin-bottom:22px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              8-Gameweek Transfer Roadmap (<span id="transferRangeLabel">GW16–GW23</span>)
+            </div>
+            <div class="card-subtitle">Jointly optimized on Fixture Difficulty, 5-Model xPts &amp; Club Defensive Trust Tiers — zero leaky bargain punts</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-gold" id="btnRecalcTransfers">Unlock &amp; Recalculate</button>
+          </div>
+        </div>
+
+        <!-- Interactive Trust Shield Bar -->
+        <div id="trustShieldBar"></div>
+
+        <div id="transferSummaryBanner" style="margin-bottom:16px;"></div>
+        <div id="transferRoadmap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Trusted Transfer Watchlist (<span id="watchlistRangeLabel">GW16–GW23</span>)</div>
+            <div class="card-subtitle">Verified Tier-1 &amp; Tier-2 Premier League assets ranked by 8-GW expected value</div>
+          </div>
+          <div class="pill-group" id="targetPosFilter">
+            <button class="pill-btn active" data-pos="ALL">All</button>
+            <button class="pill-btn" data-pos="GKP">GKP</button>
+            <button class="pill-btn" data-pos="DEF">DEF</button>
+            <button class="pill-btn" data-pos="MID">MID</button>
+            <button class="pill-btn" data-pos="FWD">FWD</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="royal-table" id="targetsTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CAPTAINCY STUDIO ==================== -->
+    <section class="tab-panel" id="tab-captaincy">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Captaincy Studio — 1 Decisive Pick (Max 2 Consecutive Weeks)
+            </div>
+            <div class="card-subtitle" id="capStudioSub">Optimized as a full 8-GW sequence: never repeats the same captain 3 weeks in a row, brings stars back on peak fixtures</div>
+          </div>
+          <div class="pill-group" id="capGwSelector">
+            <button class="pill-btn active" data-gw="16">GW16</button>
+            <button class="pill-btn" data-gw="17">GW17</button>
+            <button class="pill-btn" data-gw="18">GW18</button>
+            <button class="pill-btn" data-gw="19">GW19</button>
+            <button class="pill-btn" data-gw="20">GW20</button>
+            <button class="pill-btn" data-gw="21">GW21</button>
+            <button class="pill-btn" data-gw="22">GW22</button>
+            <button class="pill-btn" data-gw="23">GW23</button>
+          </div>
+        </div>
+
+        <div id="captainCards"></div>
+        <div class="captain-strip" id="captainStrip"></div>
+        <div class="table-wrap">
+          <table class="royal-table" id="captainTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FIXTURE MATRIX ==================== -->
+    <section class="tab-panel" id="tab-fixtures">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Official 2026/27 Fixture Difficulty Matrix (<span id="matrixRangeLabel">GW16–GW23</span>)</div>
+            <div class="card-subtitle">Verified 80-match schedule calibrated to Dec 14, 2026 Premier League standings &amp; xGA</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <div class="pill-group" id="fdrViewMode">
+              <button class="pill-btn active" data-fdr="overall">Combined FDR</button>
+              <button class="pill-btn" data-fdr="att">Attack Ease</button>
+              <button class="pill-btn" data-fdr="def">Defense / CS Ease</button>
+            </div>
+            <button class="btn-ghost" id="btnToggleMyTeams">Highlight My Clubs</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="royal-table" id="fixtureMatrixTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CHIP PLANNER (GW20+) ==================== -->
+    <section class="tab-panel" id="tab-chips">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 22 12 12 22 2 12 12 2"/><circle cx="12" cy="12" r="3"/></svg>
+              Second-Half Chip War Room (GW20–GW38 Master Plan)
+            </div>
+            <div class="card-subtitle">Set 2 unlocks after GW19 deadline (Sat 2 Jan 2027 · 19:00 IST). Coordinated 4-chip plan — zero overlapping or back-to-back WC/FH waste.</div>
+          </div>
+          <div class="pill-group" id="chipBlueprintToggle">
+            <button class="pill-btn active" data-bp="optimal">Optimal: Hold for DGWs</button>
+            <button class="pill-btn" data-bp="early">Early Post-Jan Rebuild</button>
+          </div>
+        </div>
+
+        <div class="chip-status-grid">
+          <div class="chip-tile"><div class="chip-name">Wildcard (WC2)</div><div class="chip-used">1st Half: Played GW4</div><span class="chip-restore" id="chipTargetWC">Target: GW32</span></div>
+          <div class="chip-tile"><div class="chip-name">Bench Boost (BB2)</div><div class="chip-used">1st Half: Played GW2</div><span class="chip-restore" id="chipTargetBB">Target: DGW33</span></div>
+          <div class="chip-tile"><div class="chip-name">Free Hit (FH2)</div><div class="chip-used">1st Half: Played GW6</div><span class="chip-restore" id="chipTargetFH">Target: BGW34</span></div>
+          <div class="chip-tile"><div class="chip-name">Triple Captain (TC2)</div><div class="chip-used">1st Half: Played GW3</div><span class="chip-restore" id="chipTargetTC">Target: DGW36</span></div>
+        </div>
+
+        <!-- Unified Conflict-Free 4-Chip Master Blueprint -->
+        <div id="chipMasterPlan" style="margin-bottom:20px;"></div>
+        <div id="chipConflictBanner" style="margin-bottom:16px;"></div>
+
+        <div class="grid-2-eq" style="margin-bottom:20px;">
+          <div class="card-subtle">
+            <div class="card-header">
+              <div>
+                <div class="card-title" style="font-size:18px">Wildcard 2 Draft Sandbox</div>
+                <div class="card-subtitle">Preview a permanent 15-man squad for your chosen WC week (default: GW32)</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <select id="wcTargetGW" class="inline-input" style="width:78px;"></select>
+                <select id="wcStyle" class="inline-input" style="width:124px;"><option value="benchboost" selected>WC → BB Setup</option><option value="chase">Sweep (-73)</option><option value="balanced">Balanced OR</option></select>
+                <button class="btn-gold" id="btnBuildWC">Build WC</button>
+              </div>
+            </div>
+            <div id="wcOutput"></div>
+          </div>
+
+          <div class="card-subtle">
+            <div class="card-header">
+              <div>
+                <div class="card-title" style="font-size:18px">Free Hit 2 Draft Sandbox</div>
+                <div class="card-subtitle">Preview a 1-week Blank GW squad (default: BGW34 — never right after WC!)</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <select id="fhTargetGW" class="inline-input" style="width:78px;"></select>
+                <button class="btn-gold" id="btnBuildFH">Build FH</button>
+              </div>
+            </div>
+            <div id="fhOutput"></div>
+          </div>
+        </div>
+
+        <div class="grid-2-eq" style="margin-bottom:20px;">
+          <div class="card-subtle">
+            <div class="card-header">
+              <div>
+                <div class="card-title" style="font-size:18px">Triple Captain — DGW Targets</div>
+                <div class="card-subtitle">Wait for confirmed Double Gameweeks (DGW33 / DGW36–37) — avoid single-GW burns</div>
+              </div>
+            </div>
+            <div class="table-wrap"><table class="royal-table" id="tcTable"></table></div>
+          </div>
+
+          <div class="card-subtle">
+            <div class="card-header">
+              <div>
+                <div class="card-title" style="font-size:18px">Bench Boost — DGW Pairing</div>
+                <div class="card-subtitle">Pair BB2 immediately after WC2 in DGW33 (15 DGW starters)</div>
+              </div>
+            </div>
+            <div class="table-wrap"><table class="royal-table" id="bbTable"></table></div>
+          </div>
+        </div>
+
+        <div class="card-subtle">
+          <div class="card-header"><div class="card-title" style="font-size:18px">2026/27 Verified Second-Half Calendar (GW19–GW38)</div></div>
+          <div class="grid-2-eq" id="chipCalendarGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PRICE WATCH ==================== -->
+    <section class="tab-panel" id="tab-prices">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Price Change Velocity &amp; Squad Protection</div>
+              <div class="card-subtitle">Transfer momentum bars (+100% = imminent rise · -100% = imminent fall)</div>
+            </div>
+            <div class="pill-group" id="priceFilter">
+              <button class="pill-btn active" data-pf="squad">My Squad</button>
+              <button class="pill-btn" data-pf="risers">Top Risers</button>
+              <button class="pill-btn" data-pf="fallers">Top Fallers</button>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="royal-table" id="pricePredictionTable"></table></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Verified Dec 12–14 Market Log</div>
+              <div class="card-subtitle">Official overnight price movers affecting A10 &amp; transfer targets</div>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="royal-table" id="recentPriceTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: 5-MODEL ENSEMBLE ==================== -->
+    <section class="tab-panel" id="tab-ensemble">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">5-Model Ensemble Architecture</div>
+              <div class="card-subtitle">Adjust how much influence each FPL modeling system carries across projections</div>
+            </div>
+            <button class="btn-ghost" id="btnResetWeights">Reset Sweep Weights</button>
+          </div>
+          <div id="ensembleSliders"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Model Agreement — <span id="ensembleGWLabel">GW16</span> Starting XI</div>
+              <div class="card-subtitle">Side-by-side expected points across all 5 sub-models</div>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="royal-table" id="ensembleCompareTable"></table></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PLAYER INSPECTOR MODAL ==================== -->
+  <div class="modal-backdrop" id="playerModal">
+    <div class="modal-box" id="playerModalBody"></div>
+  </div>
+
+  <!-- ==================== LIVE SYNC & LEAGUE GAPS MODAL ==================== -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 class="card-title" style="font-size:20px;">Live FPL Sync (#295533)</h3>
+        <button class="btn-ghost" onclick="document.getElementById('syncModal').classList.remove('open')">Close</button>
+      </div>
+      <p style="font-size:13px; color:var(--ink-2); line-height:1.5; margin-bottom:10px;" id="syncStatusText">
+        Connecting to official Premier League API for Manager ID #295533...
+      </p>
+      <div id="syncDiagBox" class="mono" style="font-size:11px; color:var(--ink-3); background:rgba(6,6,10,0.6); border:1px solid var(--hairline); border-radius:9px; padding:8px 11px; margin-bottom:14px;">
+        Route: checking /api/autopilot &rarr; /api/fpl-edge &rarr; /api/fpl &rarr; CORS relay...
+      </div>
+      <div class="card-subtle">
+        <div style="font-size:12px; color:var(--gold-bright); font-weight:700; margin-bottom:10px;">Manual Mini-League Gap Override</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:10px;">
+          <div>
+            <label style="font-size:10.5px; color:var(--ink-3)">Sachdev PL (Next)</label>
+            <input id="editGap1" class="inline-input" style="width:100%" type="number" value="41" />
+          </div>
+          <div>
+            <label style="font-size:10.5px; color:var(--ink-3)">Park Legends (Next)</label>
+            <input id="editGap2" class="inline-input" style="width:100%" type="number" value="33" />
+          </div>
+          <div>
+            <label style="font-size:10.5px; color:var(--ink-3)">Lallu (Next)</label>
+            <input id="editGap3" class="inline-input" style="width:100%" type="number" value="33" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+          <div>
+            <label style="font-size:10.5px; color:var(--ink-3)">Sachdev PL (#1)</label>
+            <input id="editFirst1" class="inline-input" style="width:100%" type="number" value="88" />
+          </div>
+          <div>
+            <label style="font-size:10.5px; color:var(--ink-3)">Park Legends (#1)</label>
+            <input id="editFirst2" class="inline-input" style="width:100%" type="number" value="88" />
+          </div>
+          <div>
+            <label style="font-size:10.5px; color:var(--ink-3)">Lallu (#1)</label>
+            <input id="editFirst3" class="inline-input" style="width:100%" type="number" value="33" />
+          </div>
+        </div>
+        <button class="btn-gold" id="btnSaveGaps" style="margin-top:14px; width:100%;">Save Gaps &amp; Recalculate</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
