@@ -1,12 +1,7 @@
 {
+  "regions": ["lhr1"],
   "functions": {
-    "api/autopilot.js": {
-      "maxDuration": 25
-    },
     "api/fpl.js": {
-      "maxDuration": 25
-    },
-    "api/fpl-edge.js": {
       "maxDuration": 25
     }
   },
